@@ -1,57 +1,23 @@
-import java.util.*;
-
 public class Main {
-    static boolean isHumanTurn = true, gameOver = false;
-    static char[][] b = {{' ',' ',' '},{' ',' ',' '},{' ',' ',' '}};
-
+    static char[][] board = {
+            {'X','O','X'},
+            {'O','X','O'},
+            {'O','X','X'}
+    };
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        while (!gameOver) {
-            print();
-
-            if (isHumanTurn) move(sc, 'X');
-            else move(sc, 'O');
-
-            if (win()) {
-                print();
-                System.out.println((isHumanTurn ? "Human" : "Computer") + " wins");
-                gameOver = true;
-            } else if (draw()) {
-                print();
-                System.out.println("Draw");
-                gameOver = true;
-            } else {
-                isHumanTurn = !isHumanTurn; // switch turn
+        System.out.println(hasWon('X'));
+    }
+    static boolean hasWon(char symbol) {
+        for (int i = 0; i < 3; i++) {
+            if ((board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) ||
+                    (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol)) {
+                return true;
             }
         }
-    }
-
-    static void move(Scanner sc, char p) {
-        int r = (int)(Math.random()*3), c = (int)(Math.random()*3);
-        if (p == 'X') {
-            System.out.print("Row Col: ");
-            r = sc.nextInt(); c = sc.nextInt();
+        if ((board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) ||
+                (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol)) {
+            return true;
         }
-        if (b[r][c]==' ') b[r][c]=p;
-        else move(sc, p);
-    }
-
-    static boolean win() {
-        char p = isHumanTurn ? 'X':'O';
-        for(int i=0;i<3;i++)
-            if((b[i][0]==p&&b[i][1]==p&&b[i][2]==p)||(b[0][i]==p&&b[1][i]==p&&b[2][i]==p))
-                return true;
-        return (b[0][0]==p&&b[1][1]==p&&b[2][2]==p)||(b[0][2]==p&&b[1][1]==p&&b[2][0]==p);
-    }
-
-    static boolean draw() {
-        for(char[] r:b) for(char c:r) if(c==' ') return false;
-        return true;
-    }
-
-    static void print() {
-        for(char[] r:b) System.out.println(Arrays.toString(r));
-        System.out.println();
+        return false;
     }
 }
